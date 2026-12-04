@@ -1,0 +1,218 @@
+/* ==========================================================
+   1. Design tokens (change colours and sizes here)
+   ========================================================== */
+:root {
+  --pink-50:  #fff5f8;   /* page background */
+  --pink-100: #ffe3ec;   /* soft blush */
+  --pink-200: #ffc9d9;   /* pastel pink */
+  --pink-400: #ff8fb0;   /* bright pink */
+  --pink-500: #ff6b97;   /* YES button */
+  --plum:     #7a3550;   /* text */
+  --lilac:    #e6dcff;   /* pastel accent */
+  --mint:     #d7f5e8;   /* pastel accent */
+  --white:    #ffffff;
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Nunito", "Segoe UI", system-ui, sans-serif;
+
+  /* How big the YES button may grow (smaller on phones, see below) */
+  --yes-max: 2;
+}
+
+/* ==========================================================
+   2. Base / layout
+   ========================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  overflow-x: hidden;
+  font-family: var(--font-body);
+  color: var(--plum);
+  background: linear-gradient(160deg, var(--pink-50) 0%, var(--pink-100) 55%, var(--lilac) 100%);
+}
+
+.card {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 34rem);
+  padding: clamp(2rem, 6vw, 3.5rem) clamp(1.25rem, 5vw, 3rem);
+  text-align: center;
+  background: rgba(255, 255, 255, 0.78);
+  border: 2px solid var(--white);
+  border-radius: 2rem;
+  box-shadow: 0 1.5rem 3.5rem rgba(255, 107, 151, 0.2);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* ==========================================================
+   3. Question text
+   ========================================================== */
+.question,
+.celebration-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.question {
+  font-size: clamp(2rem, 7vw, 3rem);
+  min-height: 2.4em;              /* keeps the layout steady when text changes */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Small "pop" each time the text changes (class added in JavaScript) */
+.question.pop { animation: pop 0.45s ease; }
+
+@keyframes pop {
+  0%   { opacity: 0; transform: translateY(10px) scale(0.96); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* ==========================================================
+   4. Buttons
+   ========================================================== */
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+  min-height: 6.5rem;             /* room for the YES button to grow */
+}
+
+.btn {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 1.15rem;
+  padding: 0.9rem 1.8rem;
+  min-height: 3rem;               /* comfortable tap size */
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.5s cubic-bezier(.34, 1.56, .64, 1),
+              box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.btn:focus-visible { outline: 3px solid var(--plum); outline-offset: 4px; }
+
+/* YES: grows from its right edge so it never covers the NO button */
+.btn-yes {
+  --yes-scale: 1;
+  position: relative;
+  z-index: 1;
+  color: var(--white);
+  background: var(--pink-500);
+  box-shadow: 0 0.5rem 1.4rem rgba(255, 107, 151, 0.45);
+  transform-origin: right center;
+  transform: scale(min(var(--yes-scale), var(--yes-max)));
+  animation: glow 2s ease-in-out infinite;
+}
+.btn-yes:hover { background: var(--pink-400); }
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0.5rem 1.4rem rgba(255, 107, 151, 0.45); }
+  50%      { box-shadow: 0 0.5rem 2.2rem rgba(255, 107, 151, 0.8); }
+}
+
+/* NO: stays put and just shrinks */
+.btn-no {
+  --no-scale: 1;
+  color: var(--plum);
+  background: var(--pink-200);
+  transform: scale(var(--no-scale));
+  transition: transform 0.5s ease, background-color 0.25s ease;
+}
+.btn-no:hover { background: var(--pink-100); }
+
+.btn-reset {
+  margin-top: 1.5rem;
+  color: var(--plum);
+  background: var(--mint);
+  box-shadow: 0 0.4rem 1rem rgba(122, 53, 80, 0.12);
+}
+.btn-reset:hover { transform: scale(1.06); }
+
+/* ==========================================================
+   5. Celebration
+   ========================================================== */
+.celebration-text {
+  font-size: clamp(2rem, 8vw, 3.2rem);
+  color: var(--pink-500);
+  animation: celebrate 0.9s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+.celebration { animation: fade-in 0.4s ease both; }
+
+@keyframes celebrate {
+  0%   { opacity: 0; transform: scale(0.4) rotate(-6deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ==========================================================
+   6. Floating hearts + confetti (created by JavaScript)
+   ========================================================== */
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;           /* never blocks clicks or taps */
+}
+#celebrationLayer { z-index: 3; }
+
+.float-heart {
+  position: absolute;
+  bottom: -3rem;
+  opacity: 0;
+  animation: float-up linear forwards;
+}
+
+@keyframes float-up {
+  0%   { opacity: 0;   transform: translateY(0) translateX(0) rotate(0deg); }
+  10%  { opacity: 0.85; }
+  100% { opacity: 0;   transform: translateY(-115vh) translateX(var(--drift)) rotate(var(--spin)); }
+}
+
+.confetti {
+  position: absolute;
+  top: -1.5rem;
+  width: 0.7rem;
+  height: 1.1rem;
+  border-radius: 2px;
+  animation: confetti-fall ease-in forwards;
+}
+
+@keyframes confetti-fall {
+  0%   { opacity: 1; transform: translateY(0) translateX(0) rotate(0deg); }
+  100% { opacity: 0.9; transform: translateY(110vh) translateX(var(--drift)) rotate(var(--spin)); }
+}
+
+/* ==========================================================
+   7. Small screens
+   ========================================================== */
+@media (max-width: 480px) {
+  :root { --yes-max: 1.5; }
+  .btn { font-size: 1.05rem; padding: 0.85rem 1.4rem; }
+  .buttons { gap: 1rem; }
+}
+
+/* Respect people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

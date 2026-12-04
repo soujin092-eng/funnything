@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Do You Love Me? 💖</title>
+
+  <!-- Fonts: Fraunces (romantic serif) + Nunito (soft, rounded) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,600&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Soft hearts that float up the background all the time -->
+  <div class="layer" id="heartsLayer" aria-hidden="true"></div>
+
+  <main class="card">
+    <!-- The question (text changes on every NO click) -->
+    <h1 id="question" class="question">Do You Love Me? ❤️</h1>
+
+    <!-- Answer buttons -->
+    <div class="buttons" id="buttons">
+      <button id="yesBtn" class="btn btn-yes" type="button">YES ❤️</button>
+      <button id="noBtn" class="btn btn-no" type="button">NO 💔</button>
+    </div>
+
+    <!-- Shown only after YES is clicked -->
+    <section id="celebration" class="celebration" hidden aria-live="polite">
+      <h2 class="celebration-text">YAYYYY! let's ekerk. hev u mes ❤️🥰</h2>
+      <button id="resetBtn" class="btn btn-reset" type="button">Play again 🔁</button>
+    </section>
+  </main>
+
+  <!-- Confetti and heart bursts are added here by JavaScript -->
+  <div class="layer" id="celebrationLayer" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
