@@ -8,8 +8,8 @@ const MESSAGES = [
   "You're breaking my heart! 💔",
   "Maybe YES is the better choice? 😏",
   "One tiny YES, please? 💖",
-  "I'll share my snacks with you! 🍪",
-  "Look at that big shiny YES button! ✨",
+  "I'll share my dick with you! 🍪",
+  "Look at my big shiny dick button! ✨",
   "My heart is doing a sad little dance 🥀",
   "Pretty please with a cherry on top? 🍒"
 ];
